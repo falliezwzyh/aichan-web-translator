@@ -1,0 +1,61 @@
+{
+  "manifest_version": 3,
+  "name": "AI娘网页翻译 · AiChan Web Translator",
+  "version": "1.0.0",
+  "description": "AI娘主题的沉浸式双语网页翻译与划词查询扩展",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "contextMenus",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "AI娘网页翻译 · AiChan Web Translator",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "options_page": "options.html",
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["skins/*/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "commands": {
+    "toggle-translate": {
+      "suggested_key": {
+        "default": "Alt+T"
+      },
+      "description": "切换当前页面翻译"
+    },
+    "cycle-mode": {
+      "suggested_key": {
+        "default": "Alt+R"
+      },
+      "description": "切换翻译显示模式（双语/译文/原文）"
+    }
+  }
+}
